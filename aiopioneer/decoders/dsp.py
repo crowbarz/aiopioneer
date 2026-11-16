@@ -33,7 +33,7 @@ class PhaseControl(CodeDictStrMap):
     supported_zones = {Zone.ALL}
     icon = "mdi:equalizer"
 
-    code_map = {"0": "off", "1": "on", "2": "full band on"}
+    code_map = {"0": "off", "1": "on", "2": ("full_band_on", "full band on")}
 
 
 class PhaseControlPlus(CodeIntMap):
@@ -139,7 +139,7 @@ class SignalSelect(CodeDictStrMap):
     supported_zones = {Zone.ALL}
     icon = "mdi:equalizer"
 
-    code_map = {"0": "auto", "1": "analog", "2": "digital", "3": "HDMI"}
+    code_map = {"0": "auto", "1": "analog", "2": "digital", "3": ("hdmi", "HDMI")}
 
 
 class InputAttenuator(CodeBoolMap):
@@ -210,7 +210,14 @@ class DialogEnhancement(CodeDictStrMap):
     supported_zones = {Zone.ALL}
     icon = "mdi:equalizer"
 
-    code_map = {"0": "off", "1": "flat", "2": "+1", "3": "+2", "4": "+3", "5": "+4"}
+    code_map = {
+        "0": "off",
+        "1": "flat",
+        "2": ("plus_1", "+1"),
+        "3": ("plus_2", "+2"),
+        "4": ("plus_3", "+3"),
+        "5": ("plus_4", "+4"),
+    }
 
 
 class AudioScaler(CodeDictStrMap):
@@ -244,7 +251,7 @@ class UpSampling(CodeDictStrMap):
     supported_zones = {Zone.ALL}
     icon = "mdi:equalizer"
 
-    code_map = {"0": "off", "1": "2 times", "2": "4 times"}
+    code_map = {"0": "off", "1": ("2_times", "2 times"), "2": ("4_times", "4 times")}
 
 
 class DigitalFilter(CodeDictStrMap):
@@ -268,7 +275,7 @@ class DualMono(CodeDictStrMap):
     supported_zones = {Zone.ALL}
     icon = "mdi:equalizer"
 
-    code_map = {"0": "CH1+CH2", "1": "CH1", "2": "CH2"}
+    code_map = {"0": ("ch1_ch2", "CH1+CH2"), "1": ("ch1", "CH1"), "2": ("ch2", "CH2")}
 
 
 class FixedPCM(CodeBoolMap):
@@ -301,19 +308,18 @@ class LFEAttenuator(CodeDictStrMap):
     property_name = "lfe_attenuator"
     supported_zones = {Zone.ALL}
     icon = "mdi:equalizer"
-    unit_of_measurement = "dB"
 
     code_map = {
         "50": "off",
         "00": "0",
-        "01": "-1",
-        "02": "-2",
-        "03": "-3",
-        "04": "-4",
-        "05": "-5",
-        "10": "-10",
-        "15": "-15",
-        "20": "-20",
+        "01": ("minus_1", "-1"),
+        "02": ("minus_2", "-2"),
+        "03": ("minus_3", "-3"),
+        "04": ("minus_4", "-4"),
+        "05": ("minus_5", "-5"),
+        "10": ("minus_10", "-10"),
+        "15": ("minus_15", "-15"),
+        "20": ("minus_20", "-20"),
     }
 
     @classmethod
@@ -477,7 +483,10 @@ class RenderingMode(CodeDictStrMap):
     supported_zones = {Zone.ALL}
     icon = "mdi:equalizer"
 
-    code_map = {"0": "object base", "1": "channel base"}
+    code_map = {
+        "0": ("object_base", "object base"),
+        "1": ("channel_base", "channel base"),
+    }
 
 
 PROPERTIES_DSP = [

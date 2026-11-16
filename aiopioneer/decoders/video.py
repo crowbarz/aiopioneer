@@ -383,13 +383,13 @@ class VideoResolution(CodeDictStrMap):
     code_map = {
         "00": "auto",
         "01": "pure",
-        "03": "480/576p",
+        "03": ("480_576p", "480/576p"),
         "04": "720p",
         "05": "1080i",
         "06": "1080p",
-        "07": "1080/24p",
-        "08": "4K",
-        "09": "4K/24p",
+        "07": ("1080_24p", "1080/24p"),
+        "08": ("4k", "4K"),
+        "09": ("4k_24p", "4K/24p"),
     }
 
     @classmethod
@@ -471,7 +471,13 @@ class AdvancedVideoAdjust(CodeDictStrMap):
     supported_zones = {Zone.Z1}
     icon = "mdi:monitor-shimmer"
 
-    code_map = {"0": "PDP", "1": "LCD", "2": "FPJ", "3": "professional", "4": "memory"}
+    code_map = {
+        "0": ("pdp", "PDP"),
+        "1": ("lcd", "LCD"),
+        "2": ("fpj", "FPJ"),
+        "3": "professional",
+        "4": "memory",
+    }
 
 
 class VideoInt08Map(CodeIntMap):

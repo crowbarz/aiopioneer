@@ -327,7 +327,7 @@ class SpeakerMode(CodeMapHasPropertyMixin, CodeDictStrMap):
     icon = "mdi:speaker-multiple"
     ha_enable_default = True
 
-    code_map = {"0": "off", "1": "A", "2": "B", "3": "A+B"}
+    code_map = {"0": "off", "1": ("a", "A"), "2": ("b", "B"), "3": ("a_b", "A+B")}
 
 
 class HDMIOut(CodeMapHasPropertyMixin, CodeDictStrMap):
@@ -339,7 +339,7 @@ class HDMIOut(CodeMapHasPropertyMixin, CodeDictStrMap):
     supported_zones = {Zone.ALL}
     icon = "mdi:monitor-share"
 
-    code_map = {"0": "all", "1": "HDMI1", "2": "HDMI2"}
+    code_map = {"0": "all", "1": ("hdmi1", "HDMI1"), "2": ("hdmi2", "HDMI2")}
 
 
 class HDMI3Out(CodeMapHasPropertyMixin, CodeBoolMap):
@@ -446,10 +446,10 @@ class AmpMode(CodeMapHasPropertyMixin, CodeDictStrMap):
     ha_enable_default = True
 
     code_map = {
-        "0": "amp on",
-        "1": "amp front off",
-        "2": "amp front & center off",
-        "3": "amp off",
+        "0": ("on", "amp on"),
+        "1": ("front_off", "amp front off"),
+        "2": ("front_center_off", "amp front & center off"),
+        "3": ("off", "amp off"),
     }
 
 
@@ -462,7 +462,11 @@ class PanelLock(CodeDictStrMap):
     supported_zones = {Zone.ALL}
     icon = "mdi:monitor-lock"
 
-    code_map = {"0": "off", "1": "panel only", "2": "panel + volume"}
+    code_map = {
+        "0": "off",
+        "1": ("panel_only", "panel only"),
+        "2": ("panel_volume", "panel + volume"),
+    }
 
 
 class RemoteLock(CodeBoolMap):
