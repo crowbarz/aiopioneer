@@ -494,6 +494,11 @@ class CodeDynamicDictMap(CodeMapComplexMixin, CodeMapBase):
         return v == value
 
     @classmethod
+    def get_value(cls, value_raw):
+        """Get value from raw code map value."""
+        return value_raw
+
+    @classmethod
     def value_to_code_dynamic(cls, value: Any, code_map: dict) -> str:
         """Convert value to code for code map."""
         for k, v in code_map.items():
@@ -510,7 +515,7 @@ class CodeDynamicDictMap(CodeMapComplexMixin, CodeMapBase):
         if cls.index_map_class:
             index = cls.index_map_class.code_to_value(code=code)
         if index in code_map:
-            return code_map[index]
+            return cls.get_value(code_map[index])
         if CodeDefault() in code_map:
             return code_map[CodeDefault()]
         raise KeyError(f"key {code} not found for {cls.get_name()}")
@@ -599,7 +604,7 @@ class CodeDictMap(CodeDynamicDictMap):
             parser.add_argument(
                 prop_name,
                 help=cls.get_helptext(),
-                choices=list(cls.code_map.values()),
+                choices=list(cls.values(all=True)),
                 type=str,
             )
 
@@ -641,7 +646,7 @@ class CodeDictMap(CodeDynamicDictMap):
         return cls.code_map.keys()
 
     @classmethod
-    def values(cls) -> list[Any]:
+    def values(cls, all: bool = False) -> list[Any]:
         """Return list of values for code map."""
         return cls.code_map.values()
 
@@ -652,9 +657,32 @@ class CodeDictMap(CodeDynamicDictMap):
 
 
 class CodeDictStrMap(CodeDictMap):
-    """Map AVR codes to dict of str values."""
+    """Map AVR codes to dict of str or tuple[str, ...] values."""
 
-    code_map: dict[str, str] = {}
+    code_map: dict[str, str | tuple[str, ...]] = {}
+
+    @classmethod
+    def get_value(cls, value_raw: str | tuple[str, ...]):
+        return value_raw[0] if isinstance(value_raw, tuple) else value_raw
+
+    @classmethod
+    def match(cls, v: str | tuple[str, ...], value: str):
+        """Match value to any str in tuple."""
+        return (value in v) if isinstance(v, tuple) else (v == value)
+
+    @classmethod
+    def values(cls, all: bool = False) -> list[str]:
+        """Return list of all str values for code map."""
+        if all:
+            return [
+                item
+                for value in cls.code_map.values()
+                for item in (value if isinstance(value, tuple) else (value,))
+            ]
+        return [
+            (value[0] if isinstance(value, tuple) else value)
+            for value in cls.code_map.values()
+        ]
 
 
 class CodeDictListMap(CodeDictMap):
@@ -663,9 +691,8 @@ class CodeDictListMap(CodeDictMap):
     code_map: dict[str, list] = {}
 
     @classmethod
-    def code_to_value(cls, code: str) -> tuple[str, list]:
-        value_list = super().code_to_value(code=code)
-        return value_list[0]
+    def get_value(cls, value_raw: list):
+        return value_raw[0]
 
     @classmethod
     def match(cls, v: list, value: str):
@@ -673,13 +700,12 @@ class CodeDictListMap(CodeDictMap):
         return v[0] == value
 
     @classmethod
-    def values(cls) -> list[Any]:
+    def values(cls, all: bool = False) -> list[Any]:
         """Return list of first element of list items for code map."""
         return [value_list[0] for value_list in cls.code_map.values()]
 
     @classmethod
     def items(cls) -> list[tuple[str, Any]]:
-        """Return list of first element of list items for code map."""
         return [(key, value_list[0]) for key, value_list in cls.code_map.items()]
 
 
